@@ -1,0 +1,120 @@
+# Fig. 1: the problem and the proposed system, in one column.
+#   top:     close-up of the cell while forming ("thermoforming process"), with the RGB-D and thermal camera;
+#            the render is cropped above (gun body and arm) and below (arms) to the part that matters
+#   loop:    3D and thermal measurements -> temperature and shape controllers -> commands (SE(3), se(3)) -> cell
+#   bottom:  the sheet at instants of FORM and after release (temperature, initial shape, target shape), and the
+#            temperature of the cumulative forming region and the shape error (run without heating in grey), on a continuous
+#            time axis; dashed lines at the instants of the snapshots. The gripper moments are in the
+#            figure of the complete cycle (a row of kind "moment" can be added to plots.rows)
+# Canvas in millimetres (IEEE column: 88.9 mm); every box is [x, y, width, height] from the bottom left.
+size_mm: [88.9, 95.0]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text:
+  size: 7.0
+  small: 6.5
+  tiny: 6.3
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+run: fold_petg
+
+cell:
+  time: 30.0                                  # [s] frame shown (forming, jet on)
+  panel: {box: [0.0, 62.6, 88.9, 32.4], color: "#eef1f5"}
+  render_size: [2400, 1080]
+  # shares of the render left out above and below: the panel keeps the aspect of what remains (2400 x 864 px);
+  # above, the body of the heat gun and its arm; below, the arms of the grippers
+  crop: [0.12, 0.08]
+  # close-up of the sheet (as the close-up of the videos, tighter): nozzle and jet above the bend, both grippers
+  camera: {azimuth: 6.0, elevation: 66.0, distance: 0.60, target_offset: [0.0, 0.0, 0.12], view_angle: 22.0}
+  # the camera head, drawn in the top right of the close-up (in the cell it is higher, outside this view):
+  # point of the image (fractions from the top left), distance from the eye along that ray [m], scale
+  camera_head: {at: [0.905, 0.40], depth: 0.60, scale: 0.34, face: 0.55}   # face: share turned toward the viewer
+  # the title of the panel, just above the sheet where it is heated and bent (right of the jet, above the fold)
+  title: {text: 'thermoforming process', xy: [54.6, 80.3], size: 7.0, ha: center, va: bottom}
+  roi: {color: "#0f9d8f", lw: 1.0, dash: [1.2, 1.0]}
+  target: {color: "#2f6fd0", lw: 0.6, dash: [3.0, 1.5]}
+  anchor_hints: {roi: [0.52, 0.62], target: [0.62, 0.52]}   # fractions of the image (x, y from the top)
+  callouts:            # text, the element it names, offset of the text from it (mm), alignment; no leader lines
+    - {text: 'heat gun', anchor: nozzle, offset: [5.0, 0.4], ha: left, va: center}
+    - {text: 'gripper', anchor: gripper1, offset: [-1.8, 4.3], ha: center, va: bottom}
+    - {text: ['RGB-D and', 'thermal cameras'], anchor: head, offset: [0.0, 3.6], ha: center, va: bottom}
+    # beside the upper right corner of the dashed outline (the anchor lies on its upper edge, at x = 50.5 mm)
+    - {text: 'target shape $\Y$', anchor: target, offset: [9.2, -3.3], ha: left, va: bottom, color: "#2f6fd0"}
+    # under the band, between the grippers and clear of the dashed outline
+    - {text: 'heated band', anchor: roi, offset: [-7.3, -7.6], ha: center, va: top, color: "#0b7a70"}
+
+thermal_outline: {color: "#d9dee5", lw: 0.4, alpha: 0.75}
+
+lower_panel: {box: [0.0, 0.0, 88.9, 61.0], color: "#f2edf4"}
+
+loop:
+  measured:
+    box: [1.2, 45.2, 31.7, 14.2]
+    title: '3D and thermal measurements'
+    labels: ['mesh $\X$', 'temperature $T$']
+    camera_size: [960, 720]
+    view_angle: 26.0
+    margin: 0.06
+    aspect: 2.35
+    cloud_bg: "#eef0f3"
+    cloud_cmap: viridis
+    point_size: 0.3
+  # the two controllers, each as its role and its method (no card title)
+  core: {box: [35.2, 45.2, 24.6, 14.2], pairs: [['temperature controller', 'EHCC'], ['shape controller', 'uncalibrated + CBF-QP']],
+         pair_gap: 6.0}
+  commands: {box: [62.1, 45.2, 25.6, 14.2], title: 'commands',
+             lines: ['heat-gun pose $\in\SE$', 'gripper twists $\in\R^6$']}
+  loop_x: [15.0, 74.9]                         # x of the links with the cell (from it, to it)
+
+snapshots:
+  box: [6.6, 28.2, 76.2, 12.6]
+  gap: 0.8
+  background: "#ffffff"
+  render_size: [820, 650]
+  camera: {azimuth: 0.0, elevation: 24.0, distance: 0.40, target_offset: [0.0, 0.0, 0.025], view_angle: 30.0}
+  instants:                                   # t [s], or phase + fraction of it; optional label
+    - {t: 0.0}
+    - {t: 16.0}
+    - {t: 28.0}
+    - {t: 45.0}
+    - {phase: released, where: 1.0}
+  init: {color: "#6b7280", lw: 0.6, dash: [0.9, 0.9]}
+  current: {color: "#3b4048", lw: 0.45}
+  target: {color: "#2f6fd0", lw: 0.75, dash: [3.0, 1.5]}
+  legend: {x: 6.8, y: 42.3, init: 'initial shape', target: 'target shape $\Y$'}
+  colorbar: {box: [83.3, 28.2, 0.9, 12.6], ticks: [25, 140], label: '$T$ [$^\circ$C]'}
+
+plots:
+  noheat_run: fold_petg-noheat
+  x: 6.6
+  w: 77.8
+  ticks: [0, 50, 100, 150, 200, 250, 300, 350, 400, 450]
+  rows:                                       # kind: temperature, error, or moment (gripper moment over its limit)
+    # key: the title is the name of the solid curve, next to the dashed target (one line above the plot)
+    - {kind: temperature, y: 15.8, h: 8.4, title: 'mean temperature over $\OFd$', ylim: [15.0, 135.0],
+       ylabel: '$T$ [$^\circ$C]', key: {dy: 1.25, sample: 3.0, sep: 2.6}}
+    - {kind: error, y: 3.4, h: 8.0, title: 'RMS shape error', ylim: [0.0, 40.0],
+       yticks: [0, 15, 30], ylabel: 'error [mm]'}
+  xlabel: '$t$ [s]'
+  xlabel_at: end                              # at the right end of the row of tick labels (below: centred under it)
+  xlabel_y: 2.55
+  label_t: {window: 405.0, T_g: 58.0}       # names: process window (centre), glass transition (left end)
+  ylabel_x: 1.35                             # [mm] centre of the rotated y labels
+  noheat_dash: [0.7, 1.3]                    # dotted no-heating curve and its legend sample
+  # shape error: RMS of all nodes after rigid alignment (e_rel after release). The no-heating run has no HOLD or
+  # COOL, so its constrained FORM trace is continued through those phases and its release is shifted to the shared
+  # RELEASED boundary.
+  # the instants of the snapshots, in every plot; their names t_k upright on top of the lines, above the
+  # temperature plot (tag_dy: gap [mm]; tag_smaller: points below the tiny size)
+  instant_line: {lw: 0.5, dash: [2.0, 1.6], tag_dy: 0.15, tag_smaller: 0.9, raise: {2: 1.45}}   # raise: [mm] by index
+  colors: {T: "#b91c1c", e: "#1f4e8c", m: "#0f766e", noheat: "#7f868f", limit: "#b42318", window: "#fde68a",
+           guide: "#8b9098", T_g: "#6d28d9"}       # T_g: glass transition (line, name, tick), apart from the grey guides
+  T_g_dash: [1.2, 1.2]
+  legends:
+    error: {x: 300.0, sample: 25.0, with_y: 35.0, without_y: 22.0}
+  labels: {window: 'process window', T_g: 'glass transition', target: 'target temperature',
+           withheat: 'with heating', noheat: 'without heating', limit: 'limit', springback: '36'}

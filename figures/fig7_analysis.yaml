@@ -1,0 +1,108 @@
+# Analysis figure (Sec. V), one column: the structure of the coupled loop and the three bounds of Theorem 1.
+#   top:    block diagram of the two loops and of their coupling. The thermal loop (heat conduction (1), EHCC (7))
+#           acts on the shape loop through the temperature T: Jacobians and drifts of the sheet (2), priors and
+#           gain of the servo. The shape loop (servo (10), CBF-QP (13), sheet (2)) changes the temperature target
+#           only through the rate limiter of (6), after the strain demand and the supervisor (left lane); its effect
+#           on the flux of the jet is part of the residual of Assumption 1 and is not drawn. The tags i, ii, iii
+#           mark the block behind each bound of Theorem 1 (CBF-QP, rate limiter, sheet).
+#   bottom: one geometric sketch per bound, with the same tags:
+#           i    loads: the wrench stays inside the limit, for any temperature (margin eps_h hbar, dashed)
+#           ii   temperature: the steady-state map of the mean error decreases with the heat-input authority, and its zero moves at
+#                a bounded rate because the target does; the integral law drives the state into the band of radius b
+#           iii  shape: with active rows, the applied command lies in the ball whose diameter joins the zero command
+#                and the nominal one, in the metric H (it does not reverse the nominal command); with inactive rows,
+#                eta enters the ball of radius b
+# Canvas in millimetres (one column: 88 mm); boxes are [x, y, width, height] from the bottom left.
+size_mm: [88.0, 64.6]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text:
+  size: 6.8
+  small: 6.4
+  note: 6.0
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+colors:
+  thermal: "#f8ece6"            # panel of the thermal loop
+  shape: "#e8eef6"              # panel of the shape loop
+  sketches: "#f1f2f4"           # panel of the sketches
+  T: "#b91c1c"                  # temperature signals and curves
+  band: "#f7d9d4"
+  limit: "#b42318"
+  safe: "#dcefe9"
+  wrench: "#0f766e"
+  servo: "#1f4e8c"              # shape error
+  ball: "#dbe6f5"
+  level: "#c3c8cf"
+  axis: "#4b5159"
+  forbidden: "#9aa1ab"
+
+# ---------------------------------------------------------------------------------------------- block diagram
+diagram:
+  block_h: 7.0
+  thermal:
+    panel: [18.5, 50.1, 69.5, 14.5]
+    title: 'thermal loop'
+    y: 56.6                      # centre line of the blocks
+    y_fb: 51.5                   # feedback line, under the blocks
+    sum_x: 24.6
+    blocks:
+      ehcc: {x: 30.0, w: 17.0, title: 'EHCC', sub: '$\dot\zeta=\bar k_I\,\ebar$'}
+      heat: {x: 56.0, w: 21.5, title: 'heat conduction', sub: 'Eq. (1)'}
+    labels: {e: '$e$', cmd: '$\vp,\,d$', T: '$T$', T_star: '$\Ts$'}
+    tap_x: 81.2
+  shape:
+    panel: [18.5, 24.9, 69.5, 14.5]
+    title: 'shape loop'
+    y: 32.5                      # centre line of the blocks, high enough for the w arrow into the CBF-QP
+    y_fb: 26.3
+    sum_x: 24.6
+    blocks:
+      servo: {x: 30.0, w: 16.4, title: 'shape controller', sub: 'Eq. (10)'}
+      cbf: {x: 51.6, w: 12.4, title: 'CBF-QP', sub: 'Eq. (13)'}
+      sheet: {x: 71.2, w: 12.4, title: 'sheet', sub: 'Eq. (2)'}
+    labels: {s_star: '$\vs^\star$', e_s: '$\ve_s$', ubar: '$\bar\vu$', u: '$\tilde\vu^\star$', s: '$\vs$', w: '$\vw$',
+             X: '$\X$'}
+    out_x: 85.4                  # where the output of the sheet turns down into the feedback line
+    w_tap_x: 57.8
+  lane:                          # return path of the shape to the thermal loop, on the left
+    x: 0.6
+    w: 16.4                      # wide enough for the subtitle "supervisor, T_c(t)"
+    demand: {y: 31.2, h: 7.0, title: 'strain demand', sub: 'supervisor, $\Tc(t)$'}
+    limiter: {y: 43.4, h: 7.0, title: 'rate limiter', sub: '$|\partial_t\Ts|\le\rho_\star$'}
+    labels: {raw: '$\Ts_{\mathrm{raw}}$'}
+  bus:                           # the temperature, from the thermal loop down to the shape loop
+    x: 86.6
+    y: 44.6
+    drops:
+      servo: {x: 37.2, label: ['$\xi(T)$, $\mJ_0(T)$', 'gain, priors'], dx: 0.9}
+      sheet: {x: 77.4, label: ['$\mJ(T)$, $\vd(T)$', 'Jacobians, drifts'], dx: -0.9}
+  tags: {cbf: 'i', limiter: 'ii', sheet: 'iii'}
+
+# ---------------------------------------------------------------------------------------------- sketches
+sketches:
+  panel: [0.0, 0.0, 88.0, 22.6]
+  y: 0.7
+  h: 21.2
+  x: 0.7
+  gap: 0.8
+  cards:
+    - {key: loads, w: 20.6, tag: 'i', title: 'loads'}
+    - {key: thermal, w: 29.2, tag: 'ii', title: 'temperature'}
+    - {key: shape, w: 35.2, tag: 'iii', title: 'shape'}
+  loads:
+    eps_h: 0.2
+    labels: {limit: 'limit', margin: 'margin', load: '$\vm_g(t)$'}   # load: the path of one gripper moment
+  thermal:
+    zeta_star: 0.52
+    shift: 0.2                   # displacement of the zero of the map while the target moves
+    band: 0.26                   # b, on the scale of the sketch
+    labels: {map: '$\ess(\zeta,t)$', zeta: '$\zeta$', b: '$b$', star: '$\zeta^\star(t)$', law: '$\dot\zeta=\bar k_I\,\ebar$',
+             ebar: '$\ebar$', later: "$t'{>}t$"}   # ebar: vertical axis (mean error); later: the dashed map
+  shape:
+    r_bar: 0.26
+    labels: {active: 'barriers active', inactive: 'barriers inactive', zero: '$\bm 0$', ubar: '$\bar\vu$',
+             u: '$\tilde\vu^\star$', row: '(12)', eta: '$\bm\eta$', b: '$b$'}

@@ -1,0 +1,37 @@
+# Fig. 5: the five scenarios at the end of HOLD (formed, hot), with their error after release. The ablations
+# are Table III of the paper (tables.py); set `ablations` to the commented block below to draw them as bars.
+size: [7.16, 1.45]
+
+scenarios:
+  runs: [fold_petg, zfold_pmma, twist_pc, arc_pvc, diagonal_pla]
+  titles: ["PETG, 90° fold", "PMMA, Z-fold", "PC, 90° twist", "PVC, 125° arc", "PLA, diagonal fold"]
+  frame: end_hold          # end_hold | last
+  render_size: [640, 560]
+  cameras:                 # per scenario (the twist reads best from the side)
+    default: {azimuth: 15.0, elevation: 55.0, distance: 0.80, target_offset: [0.0, 0.0, 0.0], view_angle: 30.0}
+    twist_pc: {azimuth: -30.0, elevation: 50.0, distance: 0.85, target_offset: [0.0, 0.0, 0.0], view_angle: 30.0}
+    diagonal_pla: {azimuth: 15.0, elevation: 55.0, distance: 0.90, target_offset: [0.0, 0.0, 0.0], view_angle: 30.0}
+  crop: [0.10, 0.90, 0.145, 0.865]
+  caption: "$e_{{\\mathrm{{rel}}}}$ = {e:.2f} mm, $\\chi_{{\\max}}$ = {chi:.3f}"   # str.format: braces doubled
+
+ablations: null
+
+# ablations:
+#   base: fold_petg
+#   runs: [fold_petg, fold_petg-noheat, fold_petg-nocbf, fold_petg-uniform, fold_petg-openloop, fold_petg-coldprior,
+#          fold_petg-nosched, fold_petg-driftall]
+#   labels: ["full controller", "no heat", "no barriers", "ungrasped sheet at Tf", "open-loop full-power heating",
+#            "temperature-independent priors", "constant shape-control gain", "shape drift in all phases"]
+#   metrics:
+#     - {key: e_released_mm, title: "error after release [mm]", log: true}
+#     - {key: peak_ratio, title: "peak moment / budget", line: 1.0, log: true, minor: [2, 4]}
+#     - {key: chi_max, title: "overheating $\\chi_{\\max}$", log: false}
+#     - {key: energy_kJ, title: "absorbed heat [kJ]", log: false}
+
+layout:
+  scenarios: [0.0, 0.0, 1.0, 1.0]
+  pad_bottom: 0.17          # [in] below the renders (error after release)
+  pad_top: 0.15             # [in] above the renders (titles)
+  ablations: [0.065, 0.125, 0.925, 0.25]
+  wspace: 0.35
+  labels: []                # ["(a)", "(b)"] with the ablation bars

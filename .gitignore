@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# simulation runs (examples/run_all.py)
+outputs/
+
+# figures and tables written by figures/make_all.py, and its render cache
+figures/*.pdf
+figures/*.png
+figures/tables/
+figures/.cache/
+
+# Lean build
+lean/.lake/
+
+# editors and OS
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,117 @@
+# Estimation figure (Sec. IV-C1), one column, in the layout of the analysis figure (fig7_analysis):
+#   top:    the estimator (8) as a data flow on the lane of the shape loop. The increments of the measurements over a
+#           window, Delta y = J Delta q + d Delta t_w + r, go to the drifts on slow windows (tag a, (8.1)--(8.2))
+#           and to the Jacobians on moving windows (tag b, secant update (8.3)), whose estimate keeps the variation
+#           of the temperature-dependent prior J_0(T) and lets only its correction decay (tag c, (8.4)). Each estimate enters the
+#           residual of the other (d-hat into the secant update, J-hat into the drift). Outputs: J_s, d_s to the shape
+#           controller (10), J_w, d_w to the barriers (12).
+#   bottom: one sketch per tag:
+#           a  a feature over time: at rest its slope is the drift; under motion the response adds to it, so the two
+#              are separated only by windows without motion
+#           b  the secant update moves the predicted increment toward the measured one (drift removed), by gamma
+#           c  the estimate between the true Jacobian and the prior: updates pull it toward J, the leakage back toward
+#              J_0(t); both follow the temperature, and the error stays bounded without persistent excitation
+# Canvas in millimetres (one column: 88 mm); boxes are [x, y, width, height] from the bottom left.
+size_mm: [88.0, 49.7]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text:
+  size: 6.6
+  small: 6.4
+  note: 6.0
+  tag: 6.0                       # numbers of the tags
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+colors:
+  lane: "#e8eef6"                # panel of the shape loop (as in the analysis figure)
+  sketches: "#f1f2f4"
+  drift: "#c26a12"               # drift estimates and the drift part of an increment
+  jacobian: "#1f4e8c"            # Jacobian estimate and the response (as the shape loop of the analysis figure)
+  prior: "#b91c1c"               # temperature-dependent prior (red, as T in the analysis figure)
+  truth: "#8a9099"
+  axis: "#4b5159"
+  residual: "#b91c1c"
+  feature: "#e8912d"             # a feature point, as in Fig. 2
+  feature_edge: "#5a3a12"
+  cold: "#8fa7c0"                # the strip: cold (steel blue, as the renders) and hot (amber)
+  hot: "#ef8a3c"
+  edge: "#3b4048"
+  grip: "#2f343a"
+
+# ---------------------------------------------------------------------------------------------- data flow
+diagram:
+  panel: [0.0, 25.2, 88.0, 24.5]
+  title: 'estimator (8)'
+  block_h: 6.6
+  rows: {slow: 42.0, moving: 32.2}           # centre lines of the two rows
+  # the increments of a window and their model, on four lines (title, window, model in two lines)
+  increments: {x: 1.2, w: 17.4, y0: 29.2, y1: 45.0, title: 'increments', sub: 'over $N$ periods',
+               model: ['$\Delta\vy=\mJ\Delta\tilde\vq$', '$+\,\vd\,N\Delta t+\vr$'], ys: [41.6, 38.9, 34.9, 32.0]}
+  drift: {x: 38.6, w: 20.0, title: 'drifts $\dhat_s$, $\dhat_w$', sub: '(8.1)--(8.2)'}
+  secant: {x: 38.6, w: 20.0, title: 'secant update', sub: '(8.3)'}
+  leak: {x: 61.4, w: 11.6, title: 'leakage', sub: '(8.4)'}
+  # what each branch receives (the gripper motion over the window), above and under its arrow; route_x: centre
+  # of these names [mm], between the increments and the corner tags a, b
+  route_x: 28.0
+  routes:
+    slow: ['small gripper motion', ['$\norm{\Delta\tilde\vq}<\delta_s$,', '$\norm{\Delta_d\tilde\vq}<\delta_q$']]   # (8.1)--(8.2)
+    moving: ['large gripper motion', '$\norm{\Delta\tilde\vq}\ge\delta_q$']
+  couple: {d_x: 45.0, J_x: 52.2, d: '$\dhat$', J: '$\Jhat$'}   # each estimate in the residual of the other
+  prior: {x: 67.2, label: '$\mJ_0(t)$'}      # enters the leakage block from below
+  outputs: {slow: '$\dhat_s,\dhat_w$', moving: '$\Jhat_s,\Jhat_w$', note: 'subscript $s$ to (10), $w$ to (12)'}
+  tags: {drift: 'a', secant: 'b', leak: 'c'}
+
+# ---------------------------------------------------------------------------------------------- sketches
+sketches:
+  panel: [0.0, 0.0, 88.0, 24.4]
+  y: 0.7
+  h: 23.0
+  x: 0.7
+  gap: 0.8
+  cards:
+    - {key: drift, w: 32.4, tag: 'a', title: 'drift and response'}
+    - {key: secant, w: 23.2, tag: 'b', title: 'secant update'}
+    - {key: leak, w: 29.2, tag: 'c', title: 'prior and leakage'}
+  drift:                         # two small scenes: the strip on a slow window and on a moving one
+    gap: 1.0                     # [mm] between the two scenes
+    label_h: 5.0                 # [mm] under the scenes, for the increment of the feature (two lines)
+    head_h: 2.2                  # [mm] above the scenes, for their names
+    eq_y: [2.75, 0.45]           # [mm] baselines of the two lines of the increment
+    xlim: [-1.3, 1.3]            # sketch units of each scene (the grippers are at x = -1 and 1)
+    ylim: [-0.25, 1.62]
+    apex: 0.95                   # height of the fold
+    round: 0.12                  # rounding of the fold
+    hinge: 0.22                  # half-width of the heated band
+    thick: 0.62                  # [mm]
+    gripper: [1.5, 1.1]          # [mm]
+    arc_r: 1.5                   # [mm] radius of the arcs of the turning grippers
+    feature_x: 0.24              # a feature on the right leg, near the hinge
+    response: [0.56, 0.3]        # its response to the motion of the grippers over the window
+    drift: [0.0, 0.44]          # its drift over the window (the heated band creeps)
+    label_gap: 0.07              # names above the arrows: gap to their tips (sketch units)
+    response_label_d: [0.06, -0.04]   # name of the response: from the tip of its arrow (below right)
+    sum_label_d: [-0.06, 0.04]   # name of the measured increment: from the middle of its arrow (above left)
+    labels: {rest: 'small motion', moving: 'large motion', d: '$\vd_sN\Delta t$', r: '$\mJ_s\Delta\tilde\vq$',
+             sum: '$\Delta\vs$'}
+  secant:
+    measured: [1.5, 1.15]        # Delta y - d-hat Delta t_w
+    predicted: [1.66, 0.2]       # J-hat Delta q before the update
+    gamma: 0.6
+    xlim: [-0.7, 2.75]
+    ylim: [-0.62, 1.66]
+    stub: [[-0.7, -0.52], [-0.35, -0.25], [0.0, 0.0]]    # the piece of the strip that ends at the feature
+    labels: {meas: '$\Delta\vy-\dhat N\Delta t$', pred: '$\Jhat\Delta\tilde\vq$', new: 'updated',
+             res: '$\gamma$'}
+  leak:
+    updates: [0.30, 0.62]        # instants of the secant updates (moving windows)
+    rate: 7.0                    # decay of the correction between updates (sketch units)
+    bar: [0.07, 0.14]
+    bar_from: 0.1                # start of the bar on the time axis (its name before it)            # the measured temperature, as a thin bar over the time axis (sketch units)
+    Jhat_at: 0.12                # where the estimate is named (it starts at the prior)
+    mismatch: 0.27               # of the prior (sketch units)
+    leak_at: 0.44                # where the leakage is named, under the prior
+    labels: {J: '$J_{ij}$', J0: '$J_{0,ij}$', Jhat: '$\Jhat_{ij}$', t: '$t$', moving: 'large motion', T: '$T$',
+             update: 'secant update', leak: 'leakage'}

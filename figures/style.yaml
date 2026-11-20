@@ -1,0 +1,51 @@
+# Shared style of the paper figures (every figure YAML can override any of these keys).
+# Sizes in inches: IEEE column 3.5 in, two columns 7.16 in.
+column_width: 3.5
+page_width: 7.16
+dpi: 300
+
+font:
+  family: serif
+  serif: ["Times New Roman", "STIXGeneral", "DejaVu Serif"]
+  math: stix            # matplotlib mathtext font set
+  size: 8
+  small: 7
+  tiny: 6
+
+axes:
+  linewidth: 0.6
+  grid_alpha: 0.25
+  edgecolor: "#4b5563"
+
+# phases of the cycle: names and background colours (the same as the videos)
+phases:
+  names: {form: "FORM", hold: "HOLD", cool: "COOL", released: "RELEASED"}
+  colors: {form: "#fde7c4", hold: "#dcefd9", cool: "#d9e8fb", released: "#e7e9ed"}
+  strong: {form: "#e8912d", hold: "#3f9a4a", cool: "#3b78c4", released: "#6b7280"}
+
+# colours of the quantities that recur across the figures
+colors:
+  shape: "#1f4e8c"          # feature error
+  procrustes: "#7c3aed"     # Procrustes residual
+  temperature: "#b91c1c"    # core temperature
+  target: "#111827"         # target temperature
+  window: "#fde68a"         # process window
+  gripper1: "#0f766e"
+  gripper2: "#c2410c"
+  cbf: "#ef4444"            # barrier active
+  gate: "#15803d"
+  readiness: "#9333ea"
+  standoff: "#64748b"
+  roi: "#0f9d8f"            # outline of Omega_ROI
+  method: "#1f4e8c"         # this work in bar charts
+  ablation: "#9ca3af"
+
+# colours of the cold sheet in the 3D renders of the paper (null: the light colours of the videos);
+# the warm part of the colour map, from T_g to above the window, is the one of the videos
+sheet:
+  cold: "#8fa7c0"         # at ambient temperature (steel blue: visible on white and on the panels)
+  mid: "#c9c3b6"          # halfway to T_g (warm grey, between the steel blue and the amber at T_g)
+
+# where the simulation outputs are (relative to this folder)
+outputs: ../outputs
+code: ..

@@ -1,0 +1,14 @@
+name = "ThermoformingStability"
+version = "0.1.0"
+defaultTargets = ["ThermoformingStability"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "35f494609c32653bae53eb33f0cf2d899808909a"
+
+[[lean_lib]]
+name = "ThermoformingStability"

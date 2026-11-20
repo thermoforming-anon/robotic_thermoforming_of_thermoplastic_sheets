@@ -1,0 +1,96 @@
+# Phases figure (Fig. 4 of the paper, Sec. IV), one column: the four phases of the list that opens Sec. IV.
+#   one column per phase: the strip in side view at one instant of the run (coloured by temperature, target outline
+#   dashed, heat gun drawn close to the strip, not to scale), and what the robots do;
+#   on the boundaries: the conditions on which the supervisor switches;
+#   bottom lane: the core temperature T_c(t) set by the supervisor and the mean measured temperature of the cumulative forming
+#   region, on axes (temperature in deg C; time in s, scaled per phase, with ticks at the starts of the phases), with
+#   the process window and the glass transition.
+# Canvas in millimetres (one column: 88 mm); boxes are [x, y, width, height] from the bottom left.
+size_mm: [88.0, 50.0]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+run: fold_petg
+
+text:
+  name: 6.6                    # phase names
+  size: 6.4                    # what the robots do
+  note: 6.0                    # conditions, labels of the lane
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+colors:
+  target: "#2f6fd0"            # target shape (dashed), only
+  axis: "#4b5159"              # axes of the temperature lane
+  grip: "#2f343a"
+  gun: "#4a4f57"
+  jet: "#f59e0b"
+  sheet_edge: "#3b4048"
+  initial: "#7b828c"           # initial (flat) shape, dotted
+  motion: "#1f2328"            # path of the gripped ends while forming
+  window: "#fde68a"
+  T: "#b91c1c"                 # mean measured temperature of the cumulative forming region
+  Tc: "#1f2328"                # core temperature (setpoint of the supervisor)
+
+strokes:
+  main: 1.0
+  setpoint: 0.8
+  thin: 0.45
+  dash: [2.2, 1.3]
+  dot: [0.9, 1.1]
+
+columns:
+  y: 0.0                       # the four columns span the whole canvas
+  footer: 4.6                  # [mm] lower edge of the phase blocks; the area below is white
+  radius: 2.2                  # of the outer corners
+  header_y: 47.5               # centre line of the phase names
+  marker: {dx: 2.5, r: 1.4, size: 6.0}
+  name_dx: 4.5
+  action_y: 26.0               # centre of the two lines of what the robots do (arms, heat gun)
+
+vignette:                      # the strip at one instant of each phase
+  y: 35.1                      # [mm] height of the centre of the side view
+  centre: [0.0, 0.345]         # [m] world point (x, z) at the centre
+  scale: 72.0                  # [mm per m]
+  thick: 0.72                  # [mm] drawn thickness of the strip
+  gripper: [1.9, 1.4]          # [mm]
+  gun: {gap: 1.7, body: [2.2, 1.6], nozzle: 0.8, half: 1.0}   # tip above the strip [mm], body, nozzle, jet
+  jet_alpha: {form: 0.34, hold: 0.22, cool: 0.12}               # with the mean power of the phase (46, 15, 5 W)
+  phases:                      # instant of the side view [s], and what the robots do
+    - {key: form, t: 26.0, action: ['arms bend toward $\Y$', 'gun heats $\OF$']}
+    - {key: hold, t: 100.0, action: ['arms hold $\Y$', '$\Tc=\Tf$']}
+    - {key: cool, t: 300.0, action: ['arms hold $\Y$', '$\Tc$ decreases']}
+    - {key: released, t: 506.0, action: ['one gripper opens', 'heat gun off']}
+  initial_t: 0.0               # the flat strip at the start (dotted, in the first column; named in the caption)
+  target_label: '$\Y$'         # the target, named up left of its apex (first column)
+  target_label_d: [-2.6, 0.5]  # [mm] from the apex of the target outline
+
+switches:                      # conditions of the supervisor, centred on the boundaries between the phases
+  y: 20.6
+  h: 3.6
+  labels: ['$\norm{\ve_s}/\sqrt{K}<3$\,mm', '$90$\,s in \textsc{Hold}', '$\OFd$ $12\,^\circ$C below $\Tg$']
+
+lane:                          # core temperature and mean measured temperature of the cumulative forming region
+  box: [0.0, 4.6, 86.8, 11.2]  # y axis at the FORM edge; x-axis arrow ends at the RELEASED edge
+  ext: [1.2, 1.2]              # the axes extend beyond the data area [mm]
+  ylim: [12.0, 134.0]
+  yticks: [25, 80, 115]
+  legend: {x: 25.4, sample: 3.0, T_c: 64.0, T_mean: 38.0}   # in the HOLD column, under the curves: start [mm],
+                               # length of the line samples [mm], and heights of the two entries [deg C]
+  rho_1_dx: 1.2                # [mm] right of the end of the fast ramp, inside the band of the window
+  rho_c_dy: -17.0              # [deg C] under the slow ramp
+  T_g_x: 86.0                  # right end of the name of the glass transition, above its line [mm]
+  T_g_dy: 1.5
+  window_x: 76.0               # centre of the name of the process window [mm]
+  scale_x: 55.0                # centre of the note on the time axis, in the footer [mm]
+  labels:
+    T: '$T$ [$^\circ$C]'
+    t: '$t$ [s]'
+    scale: 'scaled per phase'
+    T_g: '$\Tg$'
+    T_c: 'setpoint $\Tc$'
+    T_mean: 'mean $T$ of $\OFd$'
+    window: 'process window'
+    rho_1: '$\rho_1$'
+    rho_c: '$\rho_c$'

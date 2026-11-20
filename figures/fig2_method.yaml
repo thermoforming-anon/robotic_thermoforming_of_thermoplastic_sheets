@@ -1,0 +1,140 @@
+# Fig. 2: the process and the controller.
+#   top:          the forming cycle of the PETG fold (close-up snapshots across the phases) and the target shape
+#   bottom left:  block diagram in the layout of the analysis figure (thermal loop above, shape loop below, and the
+#                 perception block between them, which feeds both) and the robotic system seen from the front
+#                 with the cameras; the commands end on the heat gun and on a gripper, and the measurements
+#                 return to perception
+#   bottom right: signal tiles (3 x 2): what the signals of the diagram carry, from the same run
+# Canvas in millimetres (two columns: 182 mm); boxes are [x, y, width, height] from the bottom left.
+size_mm: [182.0, 43.75]          # 71.0 with the process strip (strip.show: true)
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text:
+  size: 6.8                    # block titles
+  small: 6.4                   # signal labels, panel titles, tile symbols
+  note: 6.0                    # block subtitles, notes, tile captions
+  tiny: 6.2                    # phase labels of the strip, tags on the render
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+run: fold_petg
+time: 16.0                     # [s] instant of the signals shown in the tiles (forming), all of them (as in Fig. 1)
+
+colors:
+  strip: "#f1f2f4"             # panel of the process strip
+  cell: "#f2f1ee"              # panel of the robotic system
+  tile: "#eef0f3"              # signal tiles
+  lane_thermal: "#f8ece6"      # panel of the thermal loop (as in the analysis figure)
+  lane_shape: "#e8eef6"        # panel of the shape loop
+  roi: "#0f9d8f"
+  target: "#2f6fd0"
+  path: "#1f2328"
+  focal: "#ff7a1a"
+  feature: "#e8912d"
+  error: "#6b7280"
+  grip: ["#0f766e", "#c2410c"]
+  edge: "#2b2f36"
+
+strip:
+  show: false                  # the phases are shown in Fig. 4 (fig4_phases); true: set size_mm to [182, 71]
+  panel: [0.0, 44.2, 182.0, 26.8]
+  cards: {x: 2.0, y: 46.0, w: 148.0, h: 19.4, gap: 1.4}
+  instants:                    # t [s]; label prefix is the phase name
+    - {t: 0.0}
+    - {t: 20.0}
+    - {t: 45.0}
+    - {t: 135.0}
+    - {t: 300.0}
+    - {t: 508.0}
+  camera: {azimuth: 15.0, elevation: 55.0, distance: 0.57, target_offset: [0.0, 0.0, 0.0], view_angle: 30.0}
+  render_size: [1000, 825]
+  # the target as a neutral surface with the dashed outline of the strip (blue is kept for the outline)
+  target_tile: {box: [154.0, 46.0, 26.0, 19.4], label: 'target shape $\Y$', color: "#d5dae0"}
+  roi: {color: "#0f9d8f", lw: 0.8, dash: [1.2, 1.0]}
+  target: {color: "#2f6fd0", lw: 0.5, dash: [3.0, 1.5]}
+
+# Block diagram. The two rows are level with the heat gun and with the gripper of the render (cell), so that the
+# commands enter it in straight lines; the perception block lies midway between them and feeds both rows with
+# vertical lines (X and T upwards, s, T, and w_g downwards). Horizontal positions and widths are given here.
+diagram:
+  block_h: 7.0
+  junction_r: 1.35
+  panels: {x: 7.0, w: 64.5, gap: 0.6}      # the two lanes; gap: white band between a lane and the perception block
+  thermal:
+    title: 'thermal loop'
+    target: {x: 8.4, w: 20.4, title: 'temperature target', sub: 'strain demand $\eps$'}
+    sum_x: 34.75
+    ehcc: {x: 40.2, w: 16.6, title: 'EHCC', sub: 'ergodic coverage'}
+    # above the temperature target, at `top` under the upper edge of the lane; its output enters at tap_x
+    supervisor: {x: 21.6, w: 17.4, h: 4.4, top: 1.2, tap_x: 25.0, title: 'phase supervisor'}
+    # the commands are labelled on two lines: what they are (above the line) and their space (under it)
+    labels: {T_star: '$\Ts$', e: '$e$', T_c: '$\Tc(t)$', out: ['heat-gun pose', 'in $\SE$']}
+  shape:
+    title: 'shape loop'
+    bottom: 5.0                # lower edge of the lane, under the blocks [mm] (room for the lane title)
+    sum_x: 9.95
+    servo: {x: 16.0, w: 20.6, title: 'shape controller', sub: 'secant $\Jhat$, prior $\mJ_0$'}
+    cbf: {x: 43.2, w: 13.6, title: 'CBF-QP', sub: 'load limits'}
+    labels: {s_star: '$\vs^\star$', e_s: '$\ve_s$', nominal: '$\bar\vu$, $\Jhat$',
+             out: ['gripper twists', '$\vu_g\in\R^6$']}
+  perception: {x: 8.4, w: 48.4, h: 5.6, title: 'perception',
+               sub: '$\X$ (RGB-D), $T$ (thermal camera), $\vw_g$ (wrists)'}
+  # outputs of perception: X into the temperature target and T into the temperature error (upwards); s into the
+  # shape error, T into the servo (red: it sets the priors and the gain), and w_g into the CBF-QP (downwards).
+  # T enters the temperature error and the servo on one vertical line (thermal.sum_x)
+  taps:
+    X: {x: 18.6, label: '$\X$'}
+    T: {label: '$T$'}
+    s: {label: '$\vs$'}
+    T_servo: {label: '$T$', note: 'gain, priors', note_dx: 2.9}
+    w: {x: 50.0, label: '$\vw_g$'}
+  # the target shape: the symbol and its note on a grey block (box: x, width, and lower and upper edges from the
+  # middle row; label_dy, note_dy: centre of the symbol and top of the note); two arrows leave its right edge
+  # horizontally (out_dy from the middle row), turn at turn_x, and enter their blocks horizontally
+  reference: {box: {x: 0.0, w: 5.8, dy: [-4.0, 4.4], color: "#e1e4e8"}, label: '$\Y$', label_dy: 2.3,
+              note: ['target', 'shape'], note_dy: 0.9, turn_x: 6.8, out_dy: [2.3, -2.3]}
+  measurements: {label: 'images, $\vw_g$'}
+
+cell:
+  box: [72.2, 0.4, 44.0, 42.95]
+  title: 'robotic system'
+  render_size: [1700, 1265]
+  mast: false                  # the camera head alone, without its mast
+  camera: {azimuth: -37.9, elevation: 24.0, distance: 2.33, target_offset: [0.547, 0.1, -0.029], view_angle: 34.0}
+  crop: [0, 0, 1235, 1205]     # [px] part of the render that is shown: left, top, right, bottom
+  command_anchors: {gun: gun, grippers: gripper1}
+  command_shift: {gun: [0, -24], grippers: [0, 0]}   # [px] where each command ends, from its anchor
+  callouts:            # text, the element it names, offset of the text from it (mm), alignment; no leader lines
+    - {text: ['RGB-D and', 'thermal', 'cameras'], anchor: sensor, offset: [-4.4, 0.3], ha: right, va: center}
+    - {text: ['heat-gun', 'arm'], anchor: gun, offset: [2.2, -1.3], ha: left, va: center}
+    - {text: 'gripper arms', anchor: gripper2, offset: [-0.3, -5.2], ha: center, va: top}
+
+tiles:
+  box: [116.9, 0.4, 64.7, 42.95]
+  cols: 3
+  rows_h: [22.9, 19.55]        # [mm] top row (images) and bottom row (maps); with `gap` they fill the box
+  gap: 0.5
+  header: 3.6                  # [mm] symbol and caption above the content
+  image_aspect: 1.32           # crop (width/height) of the thermal image and of the measured mesh
+  items:                       # symbol, caption, content; row by row
+    - {sym: '$\X$', cap: 'measured mesh', kind: cloud}
+    - {sym: '$T$', cap: 'thermal image', kind: thermal}
+    # crop: part of the render that is shown [px: left, top, right, bottom]; legend: the two markers, and the
+    # half-distance between them [mm]
+    - {sym: '$\ve_s$', cap: 'feature error', kind: shape3d, crop: [56, 77, 966, 549],
+       legend: {s: '$\vs$', s_star: '$\vs^\star$', dx: 4.4}}
+    # scale: labels of the colour scale under each map (strain demand: from zero to the largest value of the map,
+    # printed with `hi`; temperature target: the colours of the sheet in every render, with ticks at T_amb, T_g,
+    # T_lo, T_f, or T_hi; temperature error: what each end means). Without `scale`, the map has no colour scale
+    - {sym: '$\eps$', cap: 'strain demand', kind: eps, scale: {lo: '$0$', hi: '$%.2f$'}}
+    - {sym: '$\Ts$', cap: 'temperature target', kind: T_star, scale: {T_amb: '$\Tamb$', T_g: '$\Tg$', T_f: '$\Tf$'}}
+    - {sym: '$e$', cap: 'temperature error', kind: e, scale: {lo: '$T>\Ts$', hi: '$T<\Ts$'}, focal: '$\vp$'}
+  path_seconds: 14.0
+  # shape error: the sheet (temperature) and the outline of the target, with the features on both and arrows
+  shape:
+    render_size: [1000, 560]
+    camera: {azimuth: 14.0, elevation: 32.0, distance: 0.31, target_offset: [0.0, 0.0, 0.0], view_angle: 30.0}
+    target_surface: {color: "#a9c4ea", opacity: 0.38}
+    features: edge               # the features on the near edge (all: the 24 of the servo)

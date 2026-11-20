@@ -1,0 +1,125 @@
+# Heating and servoing figure (Fig. 5 of the paper, Secs. IV-A and IV-C), one column. Two panels, each one scene of
+# the strip in side view (data of the run) with the quantities drawn on it, and small plots tied to the scene by
+# colour (no cards, no arrows between steps):
+#   A  where to heat: the strain demand drawn along the strip as a ribbon on its concave side (as a load diagram),
+#      the offsets at the thresholds of the hysteretic rule (5), the forming region they select (teal, dotted
+#      bounds, as in Figs. 1-2), and the heat gun on it; beside it, the temperature target along the strip, which
+#      rises at a bounded rate toward its flat-top profile (6)
+#   B  how heating changes the servo: the prior J_0(T) as frame elements coloured by their temperature (stiff cold
+#      segments, a compliant hot hinge), the features, their targets, and the feature error; beside it, the datasheet
+#      modulus E(T) with the elements on it and the process window, and the gain (9) scaled by the readiness
+# Canvas in millimetres (one column: 88 mm); boxes are [x, y, width, height] from the bottom left.
+size_mm: [88.0, 60.0]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+run: fold_petg
+
+text:
+  title: 6.8
+  size: 6.4
+  note: 6.0
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+colors:
+  thermal: "#ffffff"           # white panel; colour is reserved for encoded quantities
+  shape: "#ffffff"             # white panel; colour is reserved for encoded quantities
+  axis: "#4b5159"
+  target: "#2f6fd0"            # target shape (dashed), only
+  roi: "#0f9d8f"               # forming region (teal)
+  roi_fill: "#d5efec"
+  eps: "#7a2f8f"               # strain demand
+  eps_fill: "#e9d8ee"
+  window: "#fde68a"
+  grip: "#2f343a"
+  gun: "#4a4f57"
+  jet: "#f59e0b"
+  sheet_edge: "#3b4048"
+  feature: "#e8912d"
+  feature_edge: "#5a3a12"
+  readiness: "#3b4048"         # the gain (dark grey: purple is the strain demand)
+  level: "#c3c8cf"
+  stiff: "#41618c"
+  hinge: "#c2531c"
+  ghost: "none"                # the response predicted by the prior (grey outline)
+  ghost_edge: "#7d8794"
+
+strokes:
+  main: 1.0
+  minor: 0.6
+  thin: 0.45
+  dash: [2.2, 1.3]
+  dot: [0.9, 1.1]
+  dot_r: 0.42
+
+panels:
+  A: {box: [0.0, 30.6, 88.0, 29.4], lane: thermal, title: 'Strain demand and temperature target',
+      tag: 'Sec.~IV-A, (4)--(6)'}
+  B: {box: [0.0, 0.0, 88.0, 29.4], lane: shape, title: 'Temperature-dependent prior and gain scheduling',
+      tag: 'Sec.~IV-C, (9)'}
+header_h: 5.0
+
+A:
+  time: 16.0                   # [s] the scene (Form phase, as the tiles of Fig. 2)
+  scene:
+    centre: [29.0, 13.4]       # [mm] in the panel, of the world point below
+    world: [0.0, 0.352]        # [m] (x, z)
+    scale: 178.0               # [mm per m]
+    thick: 0.95
+    gripper: [2.6, 1.9]
+    demand: 105.0              # [mm per unit strain] of the ribbon
+    thresholds: 4              # the threshold levels span this many stations on each side of the forming region
+    outline: 0.8               # the edge of the ribbon is drawn where the demand exceeds this fraction of eps_off
+    names_at: [6, 5]           # stations of the names of the measured and target shapes
+    region_d: [0.9, 0.0]       # [mm] of the name of the forming region, from the top of its right bound
+    gun: {gap: 3.0, body: [2.9, 2.2], nozzle: 1.1, half: 3.0}
+    bound: 1.5                 # [mm] the dotted bounds of the forming region: beyond the strip on its convex side,
+    bound_in: 0.35             # and through the ribbon to this much past the level eps_on on the concave side
+    key: {x: 1.6, y: 22.6, dy: 2.25, sample: 2.2}  # [mm] in the panel: the rule (5), a title and the two levels
+    labels: {X: '$\X$', Y: '$\Y$', eps: ['strain', 'demand $\eps$'],
+             key_title: 'levels of $\eps$ in (5):',
+             e_on: '$\eps>\eps_{\mathrm{on}}$: enters $\OF$', e_off: '$\eps>\eps_{\mathrm{off}}$: stays',
+             region: '$\OF$'}
+  target:
+    box: [58.2, 3.0, 19.6, 13.4]   # [mm] data area of the plot, in the panel (close to the scene: room on the right)
+    times: [4.0, 8.0, 16.0, 24.0]
+    lw: 1.25                   # the profiles, coloured along their values by the temperature colour map
+    raw_lw: 0.55               # the raw target (reached by the last profile), dashed on top of it
+    raw_dash: [1.8, 1.2]
+    # the rate bound: dimension lines between the plateaus of successive profiles, extension lines from their right
+    # shoulders [mm]; the names beside the chain (rate_at: height of the bound, as a share of the chain)
+    dims: {gap: 1.4, ext_gap: 0.35, ext_over: 0.6, ext_lw: 0.3, lw: 0.4, head: [0.6, 0.5], label_dx: 1.0,
+           rate_at: 0.42}
+    labels: {title: ['temperature target $\Ts$ (6)', 'at $t=4$, 8, 16, and 24\,s'], raw: '$\Ts_{\mathrm{raw}}$',
+             rate: '$|\partial_t\Ts|\le\rho_\star$', T_amb: '$\Tamb$', T_f: '$\Tf$', x: 'along the strip',
+             region: '$\OFd$'}
+
+B:
+  time: 33.0                   # [s] the band is above the glass transition: a compliant hinge
+  scene:
+    centre: [34.6, 13.3]       # right of the panel centre: the note on the prior sits in the top left corner
+    world: [0.0, 0.352]
+    scale: 189.0
+    thick: 1.2
+    gripper: [2.6, 1.9]
+    ghost_mm: 3.0              # [mm] largest node motion of the predicted response on the page (magnified)
+    arrow_off: 1.9             # [mm] the arrows of the gripper motion, beside the grippers (outward)
+    hinge_gap: 3.7             # [mm] the name of the hot hinge, under the apex inside the V (from the centreline)
+    stiff_at: [4, 15]          # nodes of the names of the cold segments (one per leg)
+    ghost_dy: 8.6              # [mm] of the label of the predicted response, under the hinge
+    u_label_d: [-0.5, -0.2]    # [mm] of the name of the applied command, beside the left arrow
+    prior_note: {xy: [1.6, 23.0]}   # [mm] in the panel: what the scene shows, in its free top left corner
+    labels: {u: '$\tilde\vu^\star$', stiff: 'stiff', hinge: 'compliant',
+             ghost: ['predicted response', '$\mJ_0(t)\,\tilde\vu^\star$', '(magnified)'],
+             prior: ['prior $\mJ_0(t)$ from an', 'elastic model with', 'the modulus $E(T)$']}
+  modulus:
+    box: [61.0, 14.4, 23.0, 6.8]
+    dot_r: 0.45                # [mm] the elements, on the curve at the temperature of their modulus
+    labels: {E: 'modulus $E(T)$, log scale', T_g: '$\Tg$', T: '$T$'}
+  gain:
+    box: [62.6, 2.6, 11.0, 5.2]
+    note_d: [3.4, 1.6]         # [mm] of the note on xi, from the lower right corner of the plot (above the axis name)
+    labels: {gain: '$\lambda/\lambda_0$ (9)', min: '$\xi_{\min}$', one: '$1$', xi: '$\xi$',
+             note: ['$\xi$: fraction', 'of $\OF$ in', '$[\Tlo,\Thi]$']}

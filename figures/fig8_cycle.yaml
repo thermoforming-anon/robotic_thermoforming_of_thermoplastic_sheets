@@ -1,0 +1,79 @@
+# Cycle figure (Sec. VI-B), one column: time histories of the complete cycle of one scenario, in a grid of panels with
+# a common time axis that is broken after the FORM phase (as in Fig. 1). Legends inside the panels, on a
+# semi-transparent background; the phases are named once, above the panels.
+# Canvas in millimetres (one column: 88.9 mm).
+size_mm: [88.9, 54.5]
+run: fold_petg
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text:
+  title: 6.6
+  tick: 5.8
+  note: 5.6
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+legend: {size: 5.6, alpha: 0.78}
+
+colors:
+  limit: "#b42318"
+  window_text: "#7a4f00"
+
+layout:
+  grid: [2, 2]                 # rows, columns ([4, 1]: the four panels stacked, with size_mm [88.9, 62.0])
+  order: [shape, temperature, wrench, ehcc]
+  left: 6.6                    # [mm] margins of the grid of panels
+  right: 1.2
+  bottom: 6.6
+  top: 5.9
+  wgap: 7.4                    # between the columns (tick labels of the right panels)
+  hgap: 5.2                    # between the rows (title of the lower panels)
+  split: 0.36                  # share of a panel taken by the FORM phase
+  gap: 1.0                     # [mm] at the break of the time axis
+  ticks_form: [0, 20, 40]
+  ticks_rest: [100, 300, 500]
+  xlabel_dy: 3.3
+  phase_alpha: 0.7
+  phase_legend: {x0: 7.5, step: 18.5, dy: 1.6}
+
+xlabel: 'time $t$ [s]'
+
+panels:
+  shape:
+    title: 'RMS shape error [mm]'
+    features: 'features, $\norm{\ve_s}/\sqrt{K}$'      # e_feat: RMS over the K features
+    procrustes: 'all nodes, rigidly aligned'           # Procrustes RMS, as e_rel
+    tolerance: 'tolerance'
+    ylim: [0.06, 150.0]
+    yticks: [0.1, 1, 10]
+  temperature:
+    title: 'temperature over $\OFd$ [$^\circ$C]'
+    core: 'mean and range'
+    target: 'mean of $\Ts$'
+    window: 'process window'
+    T_g: '$\Tg$'
+    ylim: [18.0, 136.0]
+    yticks: [25, 80, 115]
+    label_t: {window: 330.0}
+    legend_loc: 'lower left'
+  wrench:
+    title: 'gripper moments over their limit'
+    m1: '$\norm{\vm_1}/\mbar$'
+    m2: '$\norm{\vm_2}/\mbar$'
+    cbf: 'barrier active'
+    limit: 'limit'
+    ylim: [-0.16, 1.22]
+    yticks: [0, 0.5, 1]
+    active_band: [-0.12, -0.04]
+    legend_loc: 'upper right'
+    legend_anchor: [1.0, 0.74]
+  ehcc:
+    title: 'Heat input and gain scheduling'
+    gate: 'heat-input authority $\zeta$'
+    readiness: 'process-window area fraction $\xi$'
+    standoff: 'nozzle distance (normalized)'
+    ylim: [-0.05, 1.62]
+    yticks: [0, 0.5, 1]
+    legend_ncol: 1

@@ -1,0 +1,55 @@
+# Fig. S1 (supplementary material, supplementary_material/main.tex): the strain demand on the mesh and the
+# heating target, in the notation of the paper (macros.tex).
+#   (a) mesh quantities on Omega: node x_i, its one-ring and its area A_i, an interior edge e with its two
+#       triangles, a triangle f with its edge vectors D_f = [d_1, d_2]
+#   (b) bending demand: the dihedral angle of e in the perceived (X) and the target (Y) shape, seen along e
+#   (c) membrane demand: a triangle in X and in Y, the metric G_f = D_f^T D_f, and the principal stretches
+#   (d) the strain demand of the PETG fold at the start (map, forming region, grasp margin, centre-line profile)
+#   (e) the raw heating target of that forming region (flat top, graded edges)
+# Canvas in millimetres; every box is [x, y, width, height] from the bottom left.
+size_mm: [182.0, 60.0]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text: {size: 7.0, small: 6.5, tiny: 6.0, ink: "#1f2328", muted: "#5f6670"}
+
+colors:
+  panel: "#eef1f5"
+  current: "#1f2328"        # perceived shape X
+  target: "#2f6fd0"         # target shape Y (dashed, as in the paper)
+  ring: "#dfe5ec"           # one-ring triangles
+  area: "#0f9d8f"           # area A_i (teal, as Omega_ROI in the paper)
+  edge: "#c2410c"           # the edge e and its triangles
+  tri: "#7c3aed"            # triangle f and its edge vectors
+  forming: "#0f9d8f"
+  grasp: "#3b4350"
+  heat: "#b91c1c"
+
+panels:                     # box and title of each panel
+  a: {box: [0.0, 0.0, 38.0, 60.0], title: '(a) mesh on $\Omega$'}
+  b: {box: [39.0, 0.0, 38.0, 60.0], title: '(b) bending demand'}
+  c: {box: [78.0, 0.0, 38.0, 60.0], title: '(c) membrane demand'}
+  d: {box: [117.0, 0.0, 65.0, 60.0], title: '(d) strain demand, temperature target (PETG, $t=0$)'}
+
+mesh:
+  spacing: 6.4              # [mm]
+  nodes: [5, 4]
+  bottom: 21.0              # [mm] from the bottom of the panel
+  legend:
+    - 'grey: one-ring of $\vx_i$'
+    - 'teal: area $A_i$ (a third of its triangles)'
+    - 'orange: edge $\mathsf{e}$, triangles $f_A$, $f_B$'
+    - 'violet: triangle $f$, $D_f=[\vd_1,\vd_2]$'
+
+formulas:
+  b:
+    - '$\Delta\theta_{\mathsf{e}}=|\theta_{\mathsf{e}}(\Y)-\theta_{\mathsf{e}}(\X)|$'
+    - '$\eps_b(\vx_i)\propto\frac{h_s}{2A_i}\sum_{\mathsf{e}\ni i}|\mathsf{e}|\,\Delta\theta_{\mathsf{e}}$'
+    - 'change of curvature $\times\,h_s/2$'
+  c:
+    - '$G_f=D_f^\T D_f$'
+    - '$\eps_m\propto\max_k\big|\tfrac12\log\lambda_k\big|$'
+    - '$\lambda_k$: eigenvalues of $G_f(\X)^{-1}G_f(\Y)$'
+
+run: fold_petg

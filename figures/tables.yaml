@@ -1,0 +1,81 @@
+# Tables of the paper, generated from the metrics.json of the runs in outputs/ (written to tables/).
+results:
+  file: tables/results.tex
+  float: "table*"                 # table (one column) or table* (both columns)
+  caption: "Scenarios and results. \\textsc{Form} ends once $\\|\\ve_s\\|/\\sqrt{K}<3$\\,mm for 5\\,s; the \\textsc{Hold} columns are phase means. Here, $\\bar T$ is the mean temperature of the cumulative forming region, $e_{\\mathrm{rel}}$ is the RMS distance of all nodes to the target after release and rigid alignment, peak load is the largest gripper moment or force divided by its limit, and $\\bar m$ is the moment limit."
+  label: tab:results
+  tabcolsep: 2.6
+  left: 3                         # left-aligned text columns
+  runs: [fold_petg, zfold_pmma, twist_pc, arc_pvc, diagonal_pla]
+  info:                           # columns that are not metrics of the runs
+    fold_petg: {name: "PETG", target: "$90^\\circ$ fold", sheet: "$280{\\times}60{\\times}3$", Tg: 80}
+    zfold_pmma: {name: "PMMA", target: "Z-fold, $\\pm70^\\circ$", sheet: "$320{\\times}50{\\times}3$", Tg: 106}
+    twist_pc: {name: "PC", target: "$90^\\circ$ twist", sheet: "$360{\\times}40{\\times}2$", Tg: 147}
+    arc_pvc: {name: "PVC", target: "$125^\\circ$ arc", sheet: "$300{\\times}80{\\times}4$", Tg: 82}
+    diagonal_pla: {name: "PLA", target: "diagonal $80^\\circ$ fold", sheet: "$200{\\times}200{\\times}3$", Tg: 60}
+  columns:
+    - {key: name, head: "Material", fmt: "s"}
+    - {key: target, head: "Target", fmt: "s"}
+    - {key: sheet, head: "Sheet [mm]", fmt: "s"}
+    - {key: Tg, head: "$T_{\\mathrm g}$", fmt: "d"}
+    - {key: window, head: "window", fmt: "s"}
+    - {key: moment_limit_Nm, head: "$\\bar m$ [N\\,m]", fmt: ".2f"}
+    - {key: t_form, head: "$t_{\\textsc{f}}$ [s]", fmt: ".0f"}
+    - {key: hold_e_feat_mean_mm, head: "$\\|\\ve_s\\|/\\sqrt{K}$ [mm]", fmt: ".2f"}   # e_feat: RMS over the K features
+    - {key: hold_T_core_mean, head: "$\\bar T$ [$^\\circ$C]", fmt: ".0f"}
+    - {key: e_released_mm, head: "$e_{\\mathrm{rel}}$ [mm]", fmt: ".2f"}
+    - {key: peak_load, head: "peak load", fmt: ".2f"}
+    - {key: chi_max, head: "$\\chi_{\\max}$", fmt: ".3f"}
+    - {key: energy_kJ, head: "heat [kJ]", fmt: ".1f"}
+  groups: [["", 3], ["[$^\\circ$C]", 2], ["", 2], ["\\textsc{Hold}", 2], ["", 4]]
+  note: "$\\chi_{\\max}$: maximum degradation variable (PETG, PMMA, PC, PVC) or cold-crystallization variable (PLA), with onsets listed in supplementary Table~\\ref{S-tab:materials}."
+
+ablations:
+  file: tables/ablations.tex
+  float: "table"
+  caption: 'Ablations on the PETG fold (columns as in Table~\ref{tab:results}, errors in mm; --: target shape not reached within 240\,s).'
+  label: tab:ablations
+  fontsize: scriptsize
+  tabcolsep: 2.0
+  arraystretch: 1.06
+  left: 1
+  runs: [fold_petg, fold_petg-noheat, fold_petg-nocbf, fold_petg-uniform, fold_petg-openloop, fold_petg-coldprior,
+         fold_petg-nosched, fold_petg-driftall]
+  info:
+    fold_petg: {name: "full controller"}
+    fold_petg-noheat: {name: "no heat"}
+    fold_petg-nocbf: {name: "no barriers"}
+    fold_petg-uniform: {name: 'ungrasped sheet at $T_{\mathrm f}$'}
+    fold_petg-openloop: {name: "open-loop full-power heating"}
+    fold_petg-coldprior: {name: "temperature-independent priors"}
+    fold_petg-nosched: {name: "constant shape-control gain"}
+    fold_petg-driftall: {name: '$\hat{\bm d}_s$ in all phases'}
+  columns:
+    - {key: name, head: "Variant", fmt: "s"}
+    - {key: t_reached, head: '$t_{\textsc{f}}$ [s]', fmt: ".0f"}
+    - {key: hold_e_feat_mean_mm, head: '$\|\ve_s\|/\sqrt K$', fmt: ".2f"}
+    - {key: e_released_mm, head: '$e_{\mathrm{rel}}$', fmt: ".2f"}
+    - {key: peak_load, head: 'peak load', fmt: ".2f"}
+    - {key: chi_max, head: '$\chi_{\max}$', fmt: ".3f"}
+    - {key: energy_kJ, head: "heat [kJ]", fmt: ".1f"}
+
+cooling:                          # included by the supplementary material (Table S3), next to its text
+  file: tables/cooling.tex
+  placement: "!htb"
+  caption: "Cooling schedules of the cumulative forming region (mean over three seeds of the sensor noise)."
+  label: tab:cooling
+  scenarios: [fold_petg, zfold_pmma]
+  scenario_names: ["PETG fold", "PMMA Z-fold"]
+  seeds: [0, 1, 2]
+  schedules:
+    - {suffix: "-natural", name: "natural"}
+    - {suffix: "-equalize", name: "transition hold"}
+    - {suffix: "", name: "ramp, 0.1\\,$^\\circ$C/s"}
+    - {suffix: "-slowramp", name: "ramp, 0.05\\,$^\\circ$C/s"}
+  columns:
+    - {key: vit_rate_vit_Cps, head: "$|\\dot T|$ at $T_g$ [$^\\circ$C/s]", fmt: ".2f"}
+    - {key: vit_sigma_q_MPa, head: "$\\sigma_q$ [MPa]", fmt: ".2f"}
+    - {key: vit_dT_asym_C, head: "$\\Delta T_{\\mathrm{asym}}$ [$^\\circ$C]", fmt: ".1f"}
+    - {key: t_cool_s, head: "time [s]", fmt: ".0f"}
+    - {key: energy_cool_kJ, head: "heat [kJ]", fmt: ".1f"}
+    - {key: e_released_mm, head: "$e_{\\mathrm{rel}}$ [mm]", fmt: ".2f"}

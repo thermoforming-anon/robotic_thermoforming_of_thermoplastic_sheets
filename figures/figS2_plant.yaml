@@ -1,0 +1,48 @@
+# Fig. S2 (supplementary material, supplementary_material/main.tex): the simulated plant (never used by the
+# controller), in the notation of the paper (macros.tex).
+#   (a) the discrete shell: membrane triangles with a rest metric, hinges with a rest angle, compliant grasp
+#       pads, gravity, and the inelastic updates of the rest state (stiffening, flow, yield)
+#   (b) the heat equation on the sheet and the flux of the jet (footprint, efficiency, incidence), convection
+#       on both faces, conduction, and the jaws as heat sinks
+#   (c) the constitutive curves of the simulated PETG (and the crystallization rate of PLA), from materials.py
+# Canvas in millimetres; every box is [x, y, width, height] from the bottom left.
+size_mm: [182.0, 64.0]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text: {size: 7.0, small: 6.5, tiny: 6.0, ink: "#1f2328", muted: "#5f6670"}
+
+colors:
+  panel: "#eef1f5"
+  sheet: "#8fa7c0"          # the cold sheet of the paper renders
+  sheet_edge: "#4b6a8c"
+  hot: "#e8912d"
+  heat: "#b91c1c"
+  target: "#2f6fd0"
+  spring: "#3b4350"
+  window: "#fde68a"
+  degrade: "#7a3b14"
+  crystal: "#7c3aed"
+
+panels:
+  a: {box: [0.0, 0.0, 60.0, 64.0], title: '(a) thermo-visco-elasto-plastic shell'}
+  b: {box: [61.0, 0.0, 55.0, 64.0], title: '(b) heat on the deforming sheet'}
+  c: {box: [117.0, 0.0, 65.0, 64.0], title: '(c) constitutive laws (PETG)'}
+
+shell_notes:                # under the shell sketch, one per line
+  - '$U=\sum_f A_fh_s\,\psi_{\mathrm{NH}}(\bar G_f^{-1}G_f)+\sum_{\mathsf{e}}\tfrac12k_{\mathsf{e}}(\theta_{\mathsf{e}}-\bar\theta_{\mathsf{e}})^2$'
+  - '$\quad+\sum_{i\in\mathcal G}\tfrac12k_i\norm{\vx_i-R_g\tilde\vx_i-\vc_g}^2-\sum_im_i\bm g\cdot\vx_i$'
+  - 'quasi-static: $\min_{\vx}U$ by Newton (PSD element Hessians)'
+  - 'flow: $\bar\theta_{\mathsf{e}}\to\theta_{\mathsf{e}}$ with the time constant $\tau(T)$'
+  - 'yield: $|\theta_{\mathsf{e}}-\bar\theta_{\mathsf{e}}|\le\eps_y(T)\,2\ell_{\mathsf{e}}/h_s$'
+  - 'stiffening: $\bar\theta_{\mathsf{e}}$ keeps the moment continuous as $k_{\mathsf{e}}$ rises'
+
+heat_notes:
+  - '$C_vh_s\,\partial_tT=\nabla\cdot(\kappa h_s\nabla T)+\qin-h_c(T-\Tamb)$'
+  - '$\qin=P\eta(z)\mathcal K(\varrho;\ell_q(z))\,|\vn\cdot\bm a|\,\frac{T_{\mathrm{src}}-T}{T_{\mathrm{src}}-\Tamb}$'
+  - 'P1 elements, lumped capacity, explicit Euler'
+
+material: PETG
+compare: PLA                # its crystallization rate is drawn next to the degradation of PETG
+T_range: [23, 200]

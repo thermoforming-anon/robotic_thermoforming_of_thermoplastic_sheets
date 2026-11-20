@@ -1,0 +1,32 @@
+# Fig. 6: cooling schedules of the cumulative forming region (mean and range over the seeds of the sensor noise).
+size: [3.5, 1.42]
+
+scenarios: [fold_petg, zfold_pmma]
+scenario_labels: ["PETG fold", "PMMA Z-fold"]   # long names; short ones on the axes
+scenario_ticks: ["PETG", "PMMA"]
+seeds: [0, 1, 2]
+schedules:                     # variant suffix of the run key -> label, colour
+  - {suffix: "-natural", label: "natural", color: "#9ca3af"}
+  - {suffix: "-equalize", label: "transition hold", color: "#0f766e"}
+  - {suffix: "", label: "ramp 0.1 °C/s", color: "#1f4e8c"}
+  - {suffix: "-slowramp", label: "ramp 0.05 °C/s", color: "#7c3aed"}
+
+metrics:
+  - {key: vit_rate_vit_Cps, title: "cooling rate at $T_\\mathrm{g}$ [°C/s]"}
+  - {key: vit_sigma_q_MPa, title: "quench stress $\\sigma_q$ [MPa]"}
+  - {key: vit_dT_asym_C, title: "one-sided $\\Delta T_{\\mathrm{asym}}$ [°C]"}
+  # more panels (set rows: 2 and a taller size):
+  # - {key: t_cool_s, title: "cooling time [s]"}
+  # - {key: energy_cool_kJ, title: "heat while cooling [kJ]"}
+  # - {key: e_released_mm, title: "error after release [mm]"}
+
+layout:
+  rows: 1
+  cols: 3
+  left: 0.075
+  bottom: 0.30
+  right: 0.99
+  top: 0.842
+  hspace: 0.55
+  wspace: 0.45
+  legend_y: 0.0

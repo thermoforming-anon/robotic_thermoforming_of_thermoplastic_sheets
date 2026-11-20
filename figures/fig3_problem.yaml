@@ -1,0 +1,97 @@
+# Fig. 3: the problem formulation (Sec. III-A), in one column, as the undeformed and the deformed configuration
+# of continuum mechanics:
+#   top:     the material domain Omega (flat, coloured by the temperature, which lives on Omega), its nodes, the
+#            grasp regions G_g, a material node x_i, and the focal point p of the heat gun
+#   bottom:  the deformed sheet surface phi(Omega, t) at the same instant: measured mesh X, target shape Y (dashed),
+#            frame (R_1, c_1) and twist u_1 = [v_1; omega_1] of gripper 1 (commands, ink), wrench
+#            w_2 = [f_2; m_2] on gripper 2 (measured, red), the jet with the normal n and the standoff d,
+#            phi(x_i, t), phi(p, t), and the RGB-D and thermal camera; the map phi(., t) links x_i to phi(x_i, t)
+# The tags (i)-(iii) are those of the measurements in Sec. III-A. The twist and the wrench are glyphs: v_1 and f_2
+# point as in the run at this instant, omega_1 and m_2 turn about the fold axis, and lengths are not to scale.
+# Canvas in millimetres (IEEE column: 88.9 mm); every box is [x, y, width, height] from the bottom left.
+# The figure is kept low (page space): each panel has its name and symbol stacked on its left, the temperature
+# scale sits beside the strip, and the render is seen from the front (azimuth 0, so both grippers are level) and
+# from 55 deg above (as in Fig. 2, which shortens the jet), cropped to the gun nozzle above and the grippers below.
+# The labels use the words of the text and the caption (material domain, deformed sheet surface, measured mesh).
+size_mm: [88.9, 44.4]
+
+latex:
+  packages: ['\usepackage{amsmath,amssymb,bm}', '\renewcommand{\rmdefault}{ptm}']
+
+text:
+  size: 7.0
+  small: 6.5
+  tiny: 6.2
+  ink: "#1f2328"
+  muted: "#4b5159"
+
+run: fold_petg
+time: 24.0                       # [s] instant shown (FORM, jet on): the sheet is bent, short of the target
+
+colors:
+  command: "#1f2328"             # twists (commands)
+  frame: "#5f6670"               # axes of the gripper frame
+  wrench: "#c0392b"              # wrenches (measured, bounded by the force and moment limits)
+  target: "#2f6fd0"
+  target_text: "#2f6fd0"
+  focal: "#f08c2e"
+  focal_text: "#c56a10"
+  node: "#1f2328"
+  grasp: "#3b4350"
+  mesh: "#1f2328"
+
+domain:                          # top panel: the material domain (the undeformed configuration)
+  panel: {box: [0.0, 34.2, 88.9, 10.2], color: "#ffffff"}
+  strip: [22.2, 34.7, 42.0, 9.0] # box of the strip (its aspect is kept, centred in this box); x_i above phi(x_i, t)
+  title: {text: 'material domain', xy: [1.6, 42.0]}          # name and symbol: top left corner of each [mm]
+  symbol: {text: '$\Omega\subset\R^2$', xy: [1.6, 38.9]}
+  nodes: {size: 0.16, alpha: 0.45}
+  grasp: {alpha: 0.55, hatch: '//////'}
+  node: [0.105, 0.054]           # material coordinates [m] of the node x_i that is followed in both panels
+  marker: 0.55                   # radius of the node and focal-point markers [mm]
+  labels:                        # offsets [mm] of the tags of x_i and p from their markers
+    node: {text: '$\vx_i$', dxy: [0.8, -0.5], ha: left, va: top}
+    p: {text: '$\vp$', dxy: [0.9, 0.7], ha: left, va: bottom}
+  # temperature scale, upright right next to the strip (as the scale of Fig. 1): ticks on its right, name above
+  colorbar: {box: [65.3, 35.35, 1.1, 5.65], ticks: [25, 80, 140], label: '(ii) $T$ [$^\circ$C]',
+             label_xy: [64.9, 41.6], label_ha: left}
+
+cell:                            # bottom panel: the deformed configuration
+  panel: {box: [0.0, 0.0, 88.9, 33.2], color: "#ffffff"}
+  render_size: [2400, 1126]
+  crop_top: 150                  # [px] of the render left out above (gun body) and below (empty), so that the
+  crop_bottom: 90                # rows kept have the aspect of the panel: (1126 - 150 - 90) / 2400 = 32.6 / 88.3
+  parts: [grippers, gun]
+  camera: {azimuth: 0.0, elevation: 55.0, distance: 0.64, target_offset: [0.012, 0.0, 0.0513], view_angle: 24.0}
+  # the camera head, drawn in the empty top right of the view (in the cell it is higher, outside this view):
+  # point of the image (fractions from the top left), distance from the eye along that ray [m], scale
+  camera_head: {at: [0.905, 0.245], depth: 0.60, scale: 0.30, face: 0.55}
+  title: {text: 'deformed sheet surface', xy: [1.6, 29.2]}
+  symbol: {text: '$\vphi(\Omega,t)\subset\R^3$', xy: [1.6, 26.0]}
+  target: {lw: 0.6, dash: [3.0, 1.5]}
+  points: {size: 0.30, alpha: 0.5}
+  glyphs:                        # [m] in the scene; directions: 'run' (at this instant, world axes) or a vector
+    v1: run
+    f2: run
+    omega1: [0.0, 1.0, 0.0]      # about the fold axis (the sign of the run)
+    m2: [0.0, -1.0, 0.0]         # about the fold axis (the run: mostly -y, the sheet resists the fold)
+    arrow_len: 0.050
+    frame_len: 0.0                # no axes: at print size they do not read inside the curved arrow
+    normal_len: 0.030
+    rings:                       # curved arrows: radius [m], span and start [turns of pi]
+      om1: {radius: 0.024, span: 1.15, phase: 0.35}
+      m2: {radius: 0.024, span: 1.45, phase: 0.55}
+  standoff_offset: 2.6           # [mm] the dimension line of d, beside the jet (on its open right side)
+  map: {controls: [[0.0, -8.0], [0.0, 8.0]], label: '$\vphi(\cdot,t)$', label_dxy: [-1.0, -4.8], label_ha: right}
+  tags:                          # text, where it is [mm] (vertically centred), alignment: next to what it names
+    - {text: 'heat gun', xy: [49.8, 30.0], ha: right}
+    - {text: ['RGB-D and', 'thermal cameras'], xy: [74.6, 28.3], ha: right}
+    - {text: 'target shape $\Y$', xy: [30.6, 4.4], ha: left, color: target_text}
+    - {text: '(i) measured mesh $\X$', xy: [54.5, 18.8], ha: left}
+    - {text: '$\vphi(\vp,t)$', xy: [45.2, 8.4], ha: center, color: focal_text}
+    - {text: '$\vphi(\vx_i,t)$', xy: [37.3, 21.0], ha: right}
+    - {text: ['$(R_1,\vc_1)$', '$\vu_1=[\vv_1;\vomega_1]$'], xy: [24.0, 17.4], ha: right}
+    - {text: '(iii) $\vw_2=[\vf_2;\vm_2]$', xy: [62.0, 15.3], ha: left, color: wrench}
+  jet_labels:                    # offsets [mm] of n (from the tip of its arrow) and d (from the dimension line)
+    n: [-0.3, -0.1]
+    d: [0.9, 3.6]
