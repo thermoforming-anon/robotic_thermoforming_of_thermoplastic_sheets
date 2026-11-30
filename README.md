@@ -1,7 +1,11 @@
 # Robotic Thermoforming of Thermoplastic Sheets Through Localized Heating and Shape Control
 
-Code, interactive pages, formal proofs, and video of the paper *Robotic Thermoforming of Thermoplastic Sheets
-Through Localized Heating and Shape Control* (IEEE Robotics and Automation Letters, under review).
+Supplementary material, code, interactive pages, formal proofs, and video of the paper *Robotic Thermoforming of
+Thermoplastic Sheets Through Localized Heating and Shape Control* (IEEE Robotics and Automation Letters, under
+review).
+
+**Supplementary material: [`supplementary_material.pdf`](supplementary_material.pdf)** (materials S1-S3 cited in
+the paper: the method on the mesh, the simulation models and the cooling study, and the parameters).
 
 **Interactive pages: [thermoforming-anon.github.io/robotic_thermoforming_of_thermoplastic_sheets](https://thermoforming-anon.github.io/robotic_thermoforming_of_thermoplastic_sheets/)** (the `docs/` folder of this repository).
 
